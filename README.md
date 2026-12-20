@@ -1,6 +1,6 @@
 # Rota Kargo — servis regresyon testleri
 
-Kargo ücretini hesaplayan yerel Java servisi ve gerçek HTTP üzerinden çalışan REST Assured testleri. Örnek tarife bir taşıyıcıya ait değildir. [Konuşmacı notlu sunum](sunum/Rota-Kargo.pptx) · [PDF](sunum/Rota-Kargo.pdf) · [Koşum özeti](rapor/regresyon.txt)
+Kargo ücretini hesaplayan yerel Java servisi ve gerçek HTTP üzerinden çalışan REST Assured testleri. Örnek tarife bir taşıyıcıya ait değildir. [Konuşmacı notlu sunum](sunum/Sektorde_Yazilim_Test_Muhendisligi_Sunum.pptx) · [Koşum özeti](rapor/regresyon.txt)
 
 ## Çalıştırma
 
@@ -15,7 +15,7 @@ mvn compile exec:java
 
 Testler ayrıca uygulama başlatmanızı gerektirmez. JUnit sınıfı, gerçek servisi `127.0.0.1` üzerinde işletim sisteminin seçtiği boş bir portta açıp koşum sonunda kapatır. Uygulama yalnızca yerel erişim içindir. Hesap, anahtar, veritabanı, harici API veya yapay zekâ aboneliği yoktur. Kayıt tutulmaz.
 
-**Bağımlılıklar:** JDK HTTP Server, Jackson Databind 2.21.10, test kapsamında REST Assured 6.0.0 ve JUnit Jupiter 5.13.4. Derleme, test ve çalıştırma eklentileri `pom.xml` içinde sürümlenmiştir. Arayüz için ayrı kurulum gerekmez.
+**Bağımlılıklar:** JDK HTTP Server, Jackson Databind 2.21.10, test kapsamında REST Assured 6.1.0 ve JUnit Jupiter 5.13.4. Derleme, test ve çalıştırma eklentileri `pom.xml` içinde sürümlenmiştir. Arayüz için ayrı kurulum gerekmez.
 
 ## Sözleşme ve demo verileri
 
@@ -54,8 +54,8 @@ V2 belgesinde **x için sayı veya birim verilmemiştir**. Bu projenin yerel hed
 | Denklik payları ve üç noktalı sınır analizi | 0/1/2 ve 29/30/31 kg, negatif, kesirli, metin, null, büyük sayı, geçersiz hizmet |
 | İstisnalar | Eksik/fazla alan, boş/bozuk/çift anahtarlı JSON, ikinci JSON, 4096/4097 bayt, yol, yöntem ve içerik türü |
 | Tekrarlanabilir regresyon | Bağımsız yerel koşum, sabit beklenen sonuçlar, parametreli testler, Maven Surefire raporu |
-| Yapay zekâ destekli test mühendisliği ve kod gösterimi | `sunum/` altındaki PPTX, konuşmacı notları, PDF ve yukarıdaki demo akışı hazır. Derste sunumu ve canlı gösterimi öğrencinin yapması gerekir. |
-| Herkese açık kişisel GitHub deposu ve URL | Kod ve sunumu birlikte yayınlayıp bağlantıyı paylaşmak için aşağıdaki adımları izleyin. |
+| Yapay zekâ destekli test mühendisliği ve kod gösterimi | `sunum/` altındaki PPTX, konuşmacı notları ve yukarıdaki demo akışı hazır. Derste sunumu ve canlı gösterimi öğrencinin yapması gerekir. |
+| Herkese açık kişisel GitHub deposu ve URL | Kod ve sunum bu depoda birlikte yer alır: <https://github.com/YusufOzdemir21/Yazilim_Test_Muhendisligi_Proje_Odevi> |
 
 ## Doğrulama kaydı
 
@@ -73,21 +73,6 @@ V2 belgesinde **x için sayı veya birim verilmemiştir**. Bu projenin yerel hed
 [Kontrollü eşik ihlali](rapor/bilincli-esik-ihlali.txt) ayrı bir deneydir: 200 yanıtı 364 ms sürdü ve `< 0 ms` kontrolü beklendiği gibi testi düşürdü. Normal paket sonrasında yeniden geçti. `rapor/` dosyaları ilgili konsol satırlarının özetidir; yeni koşumlar bunları değiştirmez.
 
 Chrome'da 1366, 1024, 781, 768, 390 ve 320 piksel genişliklerinde yatay taşma kontrol edildi. Form, artı/eksi sınırları, ilk hesap, iki hizmet, JSON satırları, boş/negatif/0/31/kesirli giriş, çevrimdışı gönderim ve yeniden bağlanma ayrı bir tarayıcı kontrolünden geçti; 34 JUnit testine dahil değildir. Diğer tarayıcılar, fiziksel telefonlar ve üretim yükü doğrulanmadı.
-
-## GitHub teslimi
-
-Kendi hesabınızda boş ve **Public** bir `rota-kargo` deposu oluşturun. Yalnızca bu proje dizinindeki `.gitignore`, `pom.xml`, `README.md`, `src/`, `rapor/` ve `sunum/` öğelerini depo köküne yükleyin. `target/`, ders belgeleri veya kişisel erişim bilgilerini yüklemeyin. Oturum kapalıyken depoyu açıp hem kodun hem PPTX'in erişilebilir olduğunu denetleyin ve tarayıcıdaki gerçek depo URL'sini paylaşın.
-
-Alternatif: Git ve GitHub CLI ile **henüz uzak depo oluşturmadıysanız** proje dizininde:
-
-```sh
-gh auth login
-git init -b main
-git add .gitignore pom.xml README.md src rapor sunum
-git commit -m "Rota Kargo: servis regresyon testleri ve sunum"
-gh repo create rota-kargo --public --source=. --remote=origin --push
-gh repo view --json url -q .url
-```
 
 ## Kaynaklar
 
