@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rota Kargo · Ücret hesaplama</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/stil.css">
+  <script src="/uygulama.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d62"/><path d="M8 13 18 7l10 6v11l-10 6-10-6zM8 13l10 6 10-6M18 19v11M13 10l10 6" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>Rota Kargo</div>
+    <span id="status" role="status">Bağlanıyor</span>
+  </div></header>
+  <main class="wrap">
+    <h1>Kargo ücreti hesapla</h1>
+    <p class="lead">Paket ağırlığını ve teslimat türünü seçerek örnek tarifeden ücret alın.</p>
+    <div class="grid">
+      <form class="card" novalidate>
+        <h2>Gönderi bilgileri</h2>
+        <fieldset id="fields" disabled>
+          <label for="kg">Paket ağırlığı <span id="range"></span></label>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="Bir kilogram azalt">−</button>
+            <div><input id="kg" type="number" step="1" required value="3" aria-describedby="range error" aria-label="Paket ağırlığı (kg)"> kg</div>
+            <button type="button" id="plus" aria-label="Bir kilogram artır">+</button>
+          </div>
+          <fieldset class="options"><legend>Teslimat türü</legend>
+            <label><input type="radio" name="hizmet" value="standart" checked>Standart<small>Ek ücret yok</small></label>
+            <label><input type="radio" name="hizmet" value="ekspres">Ekspres<small id="extra"></small></label>
+          </fieldset>
+          <button type="submit" class="primary">Ücreti hesapla <span aria-hidden="true">→</span></button>
+        </fieldset>
+        <p id="error" role="alert"></p><button id="retry" type="button" hidden>Tekrar bağlan</button>
+      </form>
+      <section class="card receipt" aria-labelledby="summary">
+        <div class="banner">
+          <h2 id="summary">Toplam ücret</h2>
+          <output id="total">—</output>
+          <svg class="parcel" viewBox="0 0 230 150" aria-hidden="true">
+            <path d="M6 105C78 130 29 44 60 51S53 104 42 74C29 32 148 81 193 28" fill="none" stroke="#81bdb1" stroke-width="2" stroke-dasharray="5 5"/>
+            <circle cx="6" cy="105" r="4" fill="#8edac7"/>
+            <path d="M187 17a12 12 0 1 1 24 0q0 8-12 21-12-13-12-21" fill="#8ae2c8"/><circle cx="199" cy="17" r="4" fill="#104540"/>
+            <ellipse cx="144" cy="131" rx="73" ry="10" fill="#0a3835"/>
+            <path d="M87 54l52-23 53 24-52 24z" fill="#ffd597"/><path d="M87 54l53 25v57l-53-26z" fill="#efa14e"/><path d="M140 79l52-24v56l-52 25z" fill="#cb713d"/>
+            <path d="M106 45l13-6 54 25-13 6z" fill="#fff1ce"/><path d="M160 70l13-6v17l-13 6z" fill="#fcd095"/>
+            <path d="M95 81l25 12v18L95 99z" fill="#fff5da"/><path d="M99 88l17 8m-17-3 10 5" stroke="#79552c" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="breakdown">
+          <p id="description" role="status">Tarife alınıyor…</p>
+          <dl>
+            <div><dt>İlk kilogram</dt><dd id="base">—</dd></div>
+            <div><dt id="weightLabel">Ek ağırlık</dt><dd id="weight">—</dd></div>
+            <div><dt>Teslimat farkı</dt><dd id="service">—</dd></div>
+          </dl>
+          <p id="rate"></p>
+        </div>
+      </section>
+    </div>
+    <section class="traffic" aria-labelledby="log"><h2 id="log">Servis çağrıları</h2>
+      <div class="card">
+        <details id="get"><summary><b>GET</b><code>/api/tarife</code><span class="result">Bekliyor</span><time></time></summary><div class="payload"></div></details>
+        <details id="post"><summary><b>POST</b><code>/api/teklif</code><span class="result">Bekliyor</span><time></time></summary><div class="payload"></div></details>
+      </div>
+      <p class="hint">Son istek ve yanıtı incelemek için satırı açın. Süreler tarayıcıda ölçülür.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+[INFO] Running tr.rota.KargoApiTest
+HTTP 415 | 385 ms | sınır < 2000 ms
+HTTP 200 | 26 ms | sınır < 2000 ms
+HTTP 413 | 8 ms | sınır < 2000 ms
+HTTP 405 | 20 ms | sınır < 2000 ms
+HTTP 405 | 8 ms | sınır < 2000 ms
+HTTP 400 | 8 ms | sınır < 2000 ms
+HTTP 400 | 9 ms | sınır < 2000 ms
+HTTP 400 | 7 ms | sınır < 2000 ms
+HTTP 400 | 7 ms | sınır < 2000 ms
+HTTP 400 | 6 ms | sınır < 2000 ms
+HTTP 400 | 6 ms | sınır < 2000 ms
+HTTP 400 | 7 ms | sınır < 2000 ms
+HTTP 200 | 7 ms | sınır < 2000 ms
+HTTP 200 | 7 ms | sınır < 2000 ms
+HTTP 200 | 6 ms | sınır < 2000 ms
+HTTP 200 | 10 ms | sınır < 2000 ms
+HTTP 200 | 5 ms | sınır < 2000 ms
+HTTP 200 | 6 ms | sınır < 2000 ms
+HTTP 200 | 7 ms | sınır < 2000 ms
+HTTP 400 | 8 ms | sınır < 2000 ms
+HTTP 400 | 6 ms | sınır < 2000 ms
+HTTP 400 | 9 ms | sınır < 2000 ms
+HTTP 400 | 8 ms | sınır < 2000 ms
+HTTP 400 | 5 ms | sınır < 2000 ms
+HTTP 400 | 6 ms | sınır < 2000 ms
+HTTP 400 | 8 ms | sınır < 2000 ms
+HTTP 400 | 9 ms | sınır < 2000 ms
+HTTP 400 | 6 ms | sınır < 2000 ms
+HTTP 400 | 6 ms | sınır < 2000 ms
+HTTP 400 | 6 ms | sınır < 2000 ms
+HTTP 400 | 5 ms | sınır < 2000 ms
+HTTP 400 | 12 ms | sınır < 2000 ms
+HTTP 400 | 4 ms | sınır < 2000 ms
+HTTP 400 | 6 ms | sınır < 2000 ms
+HTTP 200 | 6 ms | sınır < 2000 ms
+HTTP 404 | 5 ms | sınır < 2000 ms
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.207 s -- in tr.rota.KargoApiTest
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-17T17:55:44Z
